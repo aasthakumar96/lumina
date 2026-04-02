@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina — Where Technology Breathes</title>
+  <meta name="description" content="Lumina is a creative strategy agency where organic intelligence meets human intuition. We craft living, breathing brand experiences rooted in nature's wisdom." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Canvas for particle field -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="mainNav">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" id="navLogo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <ellipse cx="16" cy="16" rx="12" ry="8" stroke="url(#logoGrad)" stroke-width="1.5"/>
+          <ellipse cx="16" cy="16" rx="6" ry="12" stroke="url(#logoGrad)" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="2.5" fill="url(#logoGrad)"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="4" y1="8" x2="28" y2="24" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#7FFFD4"/>
+              <stop offset="100%" stop-color="#9B59B6"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>Lumina</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#voices">Voices</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta" id="navCta">Begin →</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════ HERO ══ -->
+  <section id="hero">
+    <div class="hero-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+      <div class="orb orb-5"></div>
+    </div>
+
+    <!-- SVG blob overlay -->
+    <svg class="hero-blob-svg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="blobGrad1" cx="40%" cy="40%">
+          <stop offset="0%" stop-color="#7FFFD4" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#5522CC" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="blobGrad2" cx="60%" cy="60%">
+          <stop offset="0%" stop-color="#FF6EC7" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#07090F" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="blurBlob">
+          <feGaussianBlur stdDeviation="30"/>
+        </filter>
+      </defs>
+      <ellipse class="hero-svg-blob b1" cx="200" cy="250" rx="280" ry="200" fill="url(#blobGrad1)" filter="url(#blurBlob)"/>
+      <ellipse class="hero-svg-blob b2" cx="700" cy="350" rx="250" ry="180" fill="url(#blobGrad2)" filter="url(#blurBlob)"/>
+    </svg>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow" data-reveal>
+        <span class="eyebrow-dot"></span>
+        Creative Strategy · 2026
+      </div>
+      <h1 class="hero-title" data-reveal>
+        <span class="line">Where Technology</span>
+        <span class="line italic-serif">Learns to</span>
+        <span class="line gradient-text">Breathe</span>
+      </h1>
+      <p class="hero-sub" data-reveal>
+        We sculpt living brand experiences from the intersection of organic intelligence and radical human empathy—strategy that grows, adapts, and pulses with life.
+      </p>
+      <div class="hero-actions" data-reveal>
+        <a href="#work" class="btn-primary" id="heroCta">
+          <span>Explore Our Work</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M9 3l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#philosophy" class="btn-ghost" id="heroPhilosophy">Our Philosophy</a>
+      </div>
+      <div class="hero-stats" data-reveal>
+        <div class="stat"><span class="stat-num" data-count="240">0</span><span class="stat-suffix">+</span><span class="stat-label">Living Brands</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-count="12">0</span><span class="stat-suffix">yr</span><span class="stat-label">In Cultivation</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-count="98">0</span><span class="stat-suffix">%</span><span class="stat-label">Client Renewal</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="heroVisual">
+      <div class="morph-container">
+        <svg class="morph-svg" id="morphSvg" viewBox="0 0 500 500">
+          <defs>
+            <radialGradient id="morphGrad" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#7FFFD4"/>
+              <stop offset="35%" stop-color="#00C8FF"/>
+              <stop offset="70%" stop-color="#9B59B6"/>
+              <stop offset="100%" stop-color="#FF6EC7"/>
+            </radialGradient>
+            <filter id="morphGlow">
+              <feGaussianBlur stdDeviation="8" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path id="morphPath" fill="url(#morphGrad)" filter="url(#morphGlow)" opacity="0.9"
+            d="M250,80 C340,80 420,130 420,200 C420,310 370,420 250,420 C130,420 80,310 80,200 C80,130 160,80 250,80 Z"/>
+          <!-- Inner glow rings -->
+          <path class="ring r1" fill="none" stroke="rgba(127,255,212,0.3)" stroke-width="1"
+            d="M250,110 C325,110 390,152 390,210 C390,300 348,390 250,390 C152,390 110,300 110,210 C110,152 175,110 250,110 Z"/>
+          <path class="ring r2" fill="none" stroke="rgba(0,200,255,0.2)" stroke-width="1"
+            d="M250,140 C310,140 360,175 360,220 C360,295 326,360 250,360 C174,360 140,295 140,220 C140,175 190,140 250,140 Z"/>
+          <!-- Floating dots -->
+          <circle class="float-dot" cx="170" cy="160" r="4" fill="#7FFFD4" opacity="0.7"/>
+          <circle class="float-dot" cx="340" cy="200" r="6" fill="#FF6EC7" opacity="0.6"/>
+          <circle class="float-dot" cx="200" cy="350" r="3" fill="#00C8FF" opacity="0.8"/>
+          <circle class="float-dot" cx="310" cy="130" r="5" fill="#9B59B6" opacity="0.5"/>
+          <circle class="float-dot" cx="130" cy="270" r="4" fill="#7FFFD4" opacity="0.6"/>
+        </svg>
+        <div class="morph-label">
+          <span class="ml-line">Adaptive</span>
+          <span class="ml-line">Intelligence</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" id="scrollIndicator">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ WAVE DIVIDER 1 ══ -->
+  <div class="wave-divider wd-1">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z" fill="#0D1117"/>
+    </svg>
+  </div>
+
+  <!-- ════════════════════════ PHILOSOPHY SECTION ══ -->
+  <section id="philosophy" class="philosophy-section">
+    <div class="section-bg-blob pb1"></div>
+    <div class="section-bg-blob pb2"></div>
+
+    <div class="container">
+      <div class="section-tag" data-reveal>
+        <span class="tag-dot emerald"></span> Our Philosophy
+      </div>
+      <div class="philosophy-grid">
+        <div class="phil-text" data-reveal>
+          <h2 class="section-title">Strategy that <em>grows</em> from the inside out</h2>
+          <p class="body-lg">We believe the most powerful brands are not built—they are cultivated. Like a forest ecosystem, the most resilient identities emerge from deep-rooted values, cross-pollinating ideas, and the elegant intelligence of adaptive systems.</p>
+        </div>
+        <div class="phil-cards">
+          <div class="phil-card" data-reveal data-delay="0">
+            <div class="card-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="18" stroke="url(#ci1)" stroke-width="1.2"/>
+                <path d="M20 10 Q28 15 28 20 Q28 28 20 32 Q12 28 12 20 Q12 15 20 10Z" fill="url(#ci1)" opacity="0.3"/>
+                <defs><linearGradient id="ci1" x1="2" y1="2" x2="38" y2="38"><stop stop-color="#7FFFD4"/><stop offset="1" stop-color="#9B59B6"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3>Organic Growth</h3>
+            <p>Strategies that adapt like living organisms, evolving with market ecosystems rather than resisting them.</p>
+          </div>
+          <div class="phil-card" data-reveal data-delay="100">
+            <div class="card-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <path d="M20 4 L34 28 L6 28Z" stroke="url(#ci2)" stroke-width="1.2" fill="url(#ci2)" fill-opacity="0.2"/>
+                <circle cx="20" cy="20" r="5" fill="url(#ci2)"/>
+                <defs><linearGradient id="ci2" x1="4" y1="4" x2="36" y2="36"><stop stop-color="#00C8FF"/><stop offset="1" stop-color="#FF6EC7"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3>Fluid Intelligence</h3>
+            <p>Ideas that flow through multiple channels, filling every space with purpose and resonant meaning.</p>
+          </div>
+          <div class="phil-card" data-reveal data-delay="200">
+            <div class="card-icon">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                <ellipse cx="20" cy="20" rx="16" ry="8" stroke="url(#ci3)" stroke-width="1.2"/>
+                <ellipse cx="20" cy="20" rx="8" ry="16" stroke="url(#ci3)" stroke-width="1.2"/>
+                <circle cx="20" cy="20" r="3" fill="url(#ci3)"/>
+                <defs><linearGradient id="ci3" x1="4" y1="4" x2="36" y2="36"><stop stop-color="#9B59B6"/><stop offset="1" stop-color="#7FFFD4"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3>Deep Roots</h3>
+            <p>Anchored in authentic human truth, our work is nourished by empathy and sustained by genuine connection.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Large pull-quote -->
+      <blockquote class="pull-quote" data-reveal>
+        <span class="pq-mark">"</span>
+        The future of strategy is not about control—it is about <em>coexistence</em> with the living, breathing networks of human desire.
+        <span class="pq-line"></span>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ WAVE DIVIDER 2 ══ -->
+  <div class="wave-divider wd-2">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,40 C360,100 720,0 1080,60 C1260,90 1350,30 1440,40 L1440,0 L0,0 Z" fill="#0D1117"/>
+    </svg>
+  </div>
+
+  <!-- ════════════════════════════════ WORK SECTION ══ -->
+  <section id="work" class="work-section">
+    <div class="work-bg"></div>
+    <div class="container">
+      <div class="section-tag" data-reveal>
+        <span class="tag-dot violet"></span> Selected Work
+      </div>
+      <h2 class="section-title centered" data-reveal>Living<br/><em>Case Studies</em></h2>
+
+      <div class="work-mosaic">
+        <div class="work-card wc-large" data-reveal id="workCardAzure">
+          <div class="wc-img-wrap">
+            <div class="wc-img wci-1"></div>
+            <div class="wc-overlay">
+              <span class="wc-category">Brand Identity · Web</span>
+              <h3>Azure Wellness</h3>
+              <p>A tidal rebranding for a mindfulness platform, weaving neurological calm into every visual decision.</p>
+              <a href="#" class="wc-link">View Case →</a>
+            </div>
+          </div>
+          <div class="wc-meta">
+            <span class="wc-tag">Strategy</span>
+            <span class="wc-tag">Visual Identity</span>
+            <span class="wc-year">2025</span>
+          </div>
+        </div>
+
+        <div class="work-card wc-small" data-reveal data-delay="100" id="workCardNova">
+          <div class="wc-img-wrap">
+            <div class="wc-img wci-2"></div>
+            <div class="wc-overlay">
+              <span class="wc-category">Campaign · Digital</span>
+              <h3>Nova Biotech</h3>
+              <p>Translating cellular innovation into an emotionally resonant public narrative.</p>
+              <a href="#" class="wc-link">View Case →</a>
+            </div>
+          </div>
+          <div class="wc-meta">
+            <span class="wc-tag">Campaign</span>
+            <span class="wc-year">2025</span>
+          </div>
+        </div>
+
+        <div class="work-card wc-small" data-reveal data-delay="150" id="workCardTerra">
+          <div class="wc-img-wrap">
+            <div class="wc-img wci-3"></div>
+            <div class="wc-overlay">
+              <span class="wc-category">Experience · Space</span>
+              <h3>Terra Arboretum</h3>
+              <p>Designing a digital-physical experience for a living architecture installation.</p>
+              <a href="#" class="wc-link">View Case →</a>
+            </div>
+          </div>
+          <div class="wc-meta">
+            <span class="wc-tag">Experience Design</span>
+            <span class="wc-year">2024</span>
+          </div>
+        </div>
+
+        <div class="work-card wc-medium" data-reveal data-delay="200" id="workCardPulse">
+          <div class="wc-img-wrap">
+            <div class="wc-img wci-4"></div>
+            <div class="wc-overlay">
+              <span class="wc-category">Platform · App</span>
+              <h3>Pulse Mental Health</h3>
+              <p>A therapeutic digital space built around biometric-driven emotional sensing.</p>
+              <a href="#" class="wc-link">View Case →</a>
+            </div>
+          </div>
+          <div class="wc-meta">
+            <span class="wc-tag">UX Strategy</span>
+            <span class="wc-tag">Product</span>
+            <span class="wc-year">2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ WAVE DIVIDER 3 ══ -->
+  <div class="wave-divider wd-3">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,80 C200,20 400,100 600,60 C800,20 1000,100 1200,50 C1320,25 1380,70 1440,80 L1440,120 L0,120 Z" fill="#060810"/>
+    </svg>
+  </div>
+
+  <!-- ═════════════════════════════ PROCESS SECTION ══ -->
+  <section id="process" class="process-section">
+    <div class="section-bg-blob prc1"></div>
+    <div class="container">
+      <div class="section-tag" data-reveal>
+        <span class="tag-dot coral"></span> Our Process
+      </div>
+      <h2 class="section-title" data-reveal>How we <em>cultivate</em><br/>your story</h2>
+
+      <div class="process-river">
+        <div class="river-connector"></div>
+
+        <div class="process-node" data-reveal data-delay="0" id="processNode1">
+          <div class="pn-number">01</div>
+          <div class="pn-body">
+            <div class="pn-icon-ring">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <circle cx="28" cy="28" r="26" stroke="url(#pni1)" stroke-width="1"/>
+                <path d="M20 28 Q28 18 36 28 Q28 38 20 28Z" fill="url(#pni1)" opacity="0.4"/>
+                <circle cx="28" cy="28" r="4" fill="url(#pni1)"/>
+                <defs><linearGradient id="pni1" x1="2" y1="2" x2="54" y2="54"><stop stop-color="#7FFFD4"/><stop offset="1" stop-color="#00C8FF"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3>Sense</h3>
+            <p>We immerse ourselves in your ecosystem—listening to the frequency of your audience, mapping the invisible currents of culture and desire that surround your brand.</p>
+            <ul class="pn-list">
+              <li>Deep ethnographic research</li>
+              <li>Cultural trend mapping</li>
+              <li>Stakeholder resonance sessions</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="process-node pn-right" data-reveal data-delay="100" id="processNode2">
+          <div class="pn-number">02</div>
+          <div class="pn-body">
+            <div class="pn-icon-ring">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <ellipse cx="28" cy="28" rx="24" ry="12" stroke="url(#pni2)" stroke-width="1"/>
+                <ellipse cx="28" cy="28" rx="12" ry="24" stroke="url(#pni2)" stroke-width="1"/>
+                <circle cx="28" cy="28" r="4" fill="url(#pni2)"/>
+                <defs><linearGradient id="pni2" x1="4" y1="4" x2="52" y2="52"><stop stop-color="#FF6EC7"/><stop offset="1" stop-color="#9B59B6"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3>Shape</h3>
+            <p>In fluid collaboration, we sculpt strategic frameworks that breathe—adaptable architectures of meaning that evolve alongside your brand's living reality.</p>
+            <ul class="pn-list">
+              <li>Narrative architecture design</li>
+              <li>Brand positioning systems</li>
+              <li>Adaptive identity frameworks</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="process-node" data-reveal data-delay="200" id="processNode3">
+          <div class="pn-number">03</div>
+          <div class="pn-body">
+            <div class="pn-icon-ring">
+              <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+                <path d="M28 4 C44 4 52 16 52 28 C52 44 40 52 28 52 C16 52 4 44 4 28 C4 16 12 4 28 4Z" stroke="url(#pni3)" stroke-width="1" fill="none"/>
+                <path d="M28 14 C36 14 42 20 42 28 C42 37 36 42 28 42 C20 42 14 37 14 28 C14 20 20 14 28 14Z" fill="url(#pni3)" opacity="0.25"/>
+                <defs><linearGradient id="pni3" x1="4" y1="4" x2="52" y2="52"><stop stop-color="#7FFFD4"/><stop offset="1" stop-color="#FF6EC7"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3>Grow</h3>
+            <p>We plant your strategy into the world with precision and care—then tend to it, watching it branch and flourish through continuous measurement and optimisation.</p>
+            <ul class="pn-list">
+              <li>Multi-channel activation</li>
+              <li>Living performance dashboards</li>
+              <li>Iterative ecosystem tending</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ WAVE DIVIDER 4 ══ -->
+  <div class="wave-divider wd-4">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,60 C240,10 480,110 720,60 C960,10 1200,110 1440,60 L1440,120 L0,120 Z" fill="#060810"/>
+    </svg>
+  </div>
+
+  <!-- ═════════════════════════ VOICES / TESTIMONIALS ══ -->
+  <section id="voices" class="voices-section">
+    <div class="section-bg-blob vb1"></div>
+    <div class="section-bg-blob vb2"></div>
+    <div class="container">
+      <div class="section-tag" data-reveal>
+        <span class="tag-dot teal"></span> Voices
+      </div>
+      <h2 class="section-title centered" data-reveal>Words from the<br/><em>ecosystem</em></h2>
+
+      <div class="voices-carousel" id="voicesCarousel">
+        <div class="voice-track" id="voiceTrack">
+          <div class="voice-card" id="voice1">
+            <div class="voice-quote-mark">"</div>
+            <p>Working with Lumina felt less like a client engagement and more like an awakening. They didn't just build us a strategy—they helped us discover what we were already becoming.</p>
+            <div class="voice-credit">
+              <div class="vc-avatar" style="background: linear-gradient(135deg, #7FFFD4, #00C8FF);">SI</div>
+              <div class="vc-info">
+                <strong>Selin Irizar</strong>
+                <span>Chief Brand Officer, Azure Wellness</span>
+              </div>
+            </div>
+          </div>
+          <div class="voice-card" id="voice2">
+            <div class="voice-quote-mark">"</div>
+            <p>The organic nature of their approach breathed genuine life into our biotech narrative. For the first time, our science felt human—and that changed everything.</p>
+            <div class="voice-credit">
+              <div class="vc-avatar" style="background: linear-gradient(135deg, #FF6EC7, #9B59B6);">MR</div>
+              <div class="vc-info">
+                <strong>Marcus Reid</strong>
+                <span>CEO, Nova Biotech</span>
+              </div>
+            </div>
+          </div>
+          <div class="voice-card" id="voice3">
+            <div class="voice-quote-mark">"</div>
+            <p>Every interaction with this team felt like stepping into a living tide pool—rich, interconnected, and alive with possibility. Our platform launch exceeded every expectation.</p>
+            <div class="voice-credit">
+              <div class="vc-avatar" style="background: linear-gradient(135deg, #9B59B6, #7FFFD4);">AK</div>
+              <div class="vc-info">
+                <strong>Amara Kofi</strong>
+                <span>Founder, Pulse Mental Health</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-controls" id="carouselControls">
+          <button class="cc-btn" id="prevVoice" aria-label="Previous testimonial">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M13 4l-6 6 6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="cc-dots">
+            <span class="cc-dot active" data-idx="0"></span>
+            <span class="cc-dot" data-idx="1"></span>
+            <span class="cc-dot" data-idx="2"></span>
+          </div>
+          <button class="cc-btn" id="nextVoice" aria-label="Next testimonial">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ BIOLUMINESCENCE BAND ══ -->
+  <section class="biolum-band">
+    <canvas id="biolumCanvas"></canvas>
+    <div class="biolum-content" data-reveal>
+      <p class="biolum-caption">Inspired by the living light of the deep ocean</p>
+      <h2>Every brand has a<br/><em>bioluminescence</em>—<br/>we help it glow</h2>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ WAVE DIVIDER 5 ══ -->
+  <div class="wave-divider wd-5">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,80 C360,20 720,120 1080,60 C1260,30 1380,80 1440,80 L1440,120 L0,120 Z" fill="#07090F"/>
+    </svg>
+  </div>
+
+  <!-- ════════════════════════════ CTA / CONTACT ══ -->
+  <section id="contact" class="cta-section">
+    <div class="section-bg-blob cb1"></div>
+    <div class="section-bg-blob cb2"></div>
+    <div class="container cta-inner">
+      <div class="cta-badge" data-reveal>
+        <span class="badge-pulse"></span>
+        Accepting new partnerships · 2026
+      </div>
+      <h2 class="cta-title" data-reveal>
+        Ready to let your<br/>brand <span class="gradient-text"><em>breathe?</em></span>
+      </h2>
+      <p class="cta-sub" data-reveal>Begin a conversation. We'll listen to what your brand is already trying to become—and help it grow there.</p>
+      <form class="cta-form" id="ctaForm" data-reveal>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nameInput">Your Name</label>
+            <input type="text" id="nameInput" name="name" placeholder="How shall we address you?" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="emailInput">Your Email</label>
+            <input type="email" id="emailInput" name="email" placeholder="Where shall we reach you?" autocomplete="email" />
+          </div>
+        </div>
+        <div class="form-group full">
+          <label for="brandInput">Tell us about your brand</label>
+          <textarea id="brandInput" name="brand" rows="4" placeholder="Describe the essence of what you're building—no constraints, no formats…"></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <span id="submitBtnText">Plant the Seed</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FOOTER ══ -->
+  <footer class="site-footer">
+    <div class="footer-wave">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+        <path d="M0,40 C480,0 960,80 1440,40 L1440,80 L0,80 Z" fill="rgba(127,255,212,0.04)"/>
+      </svg>
+    </div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <ellipse cx="16" cy="16" rx="12" ry="8" stroke="url(#fLogo)" stroke-width="1.5"/>
+            <ellipse cx="16" cy="16" rx="6" ry="12" stroke="url(#fLogo)" stroke-width="1.5"/>
+            <circle cx="16" cy="16" r="2.5" fill="url(#fLogo)"/>
+            <defs><linearGradient id="fLogo" x1="4" y1="8" x2="28" y2="24"><stop stop-color="#7FFFD4"/><stop offset="1" stop-color="#9B59B6"/></linearGradient></defs>
+          </svg>
+          <span>Lumina</span>
+        </a>
+        <p>Creative strategy for brands that breathe. Based globally, rooted deeply.</p>
+        <div class="footer-social">
+          <a href="#" class="social-link" id="socialIG" aria-label="Instagram">IG</a>
+          <a href="#" class="social-link" id="socialTW" aria-label="Twitter">TW</a>
+          <a href="#" class="social-link" id="socialLI" aria-label="LinkedIn">LI</a>
+          <a href="#" class="social-link" id="socialBE" aria-label="Behance">BE</a>
+        </div>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <h4>Agency</h4>
+          <a href="#">Philosophy</a>
+          <a href="#">Work</a>
+          <a href="#">Process</a>
+          <a href="#">Studio</a>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#">Brand Strategy</a>
+          <a href="#">Visual Identity</a>
+          <a href="#">Digital Experience</a>
+          <a href="#">Campaign</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <a href="#">Start a Project</a>
+          <a href="#">Careers</a>
+          <a href="#">Journal</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Lumina Agency. All rights reserved.</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </footer>
+
+  <!-- Ripple cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#7FFFD4" stroke-width="1.2"/><path d="M6 10l3 3 5-5" stroke="#7FFFD4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Your seed has been planted. We'll be in touch.</span>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
