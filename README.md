@@ -1,4 +1,4 @@
-# Lumina — Where Technology Breathes 🌿
+# Lumina — Where Technology Breathes 🌿 - My Portfolio Website
 
 Lumina is a premium, single-page landing page designed for a cutting-edge creative strategy agency. Rooted in an **Organic/Fluid** design style, the project evokes a sense of living growth and natural harmony. This digital experience is not just a static screen, but a breathing, responsive organism designed to guide the eye through a seamless, wave-like journey.
 
